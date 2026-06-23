@@ -1,6 +1,5 @@
 import express, { Request, Response } from "express";
 import path from "path";
-import fs from "fs";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
@@ -106,16 +105,6 @@ async function startServer() {
   // API Check endpoint
   app.get("/api/health", (req: Request, res: Response) => {
     res.json({ status: "healthy", timestamp: new Date().toISOString() });
-  });
-
-  // Serve profile.png from the workspace root folder if present and non-empty
-  app.get("/profile.png", (req: Request, res: Response) => {
-    const rootPath = path.join(process.cwd(), "profile.png");
-    if (fs.existsSync(rootPath) && fs.statSync(rootPath).size > 0) {
-      res.sendFile(rootPath);
-    } else {
-      res.redirect("https://github.com/mohammedanas2110.png");
-    }
   });
 
   // Chat API route proxying Gemini API server-side
