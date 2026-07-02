@@ -223,6 +223,21 @@ export const PROJECTS: Project[] = [
     ],
     leadQual: "Collects prospective client's name, primary contact, current system pain points, target annual budget range, and triggers a automated appointment confirmation via email/Slack.",
     businessImpact: "Increased qualified corporate booking rates by 34% within the client's first month of deployment."
+  },
+  {
+    id: "ai-lead-generation",
+    title: "AI Lead Generation Workflow",
+    subtitle: "Production-Grade Lead Processing, Qualification, and CRM Enrichment Pipeline",
+    problem: "Manual sales lead processing is slow, inconsistent, lacks detailed business intelligence, and fails to engage high-value prospects instantly.",
+    architecture: "An asynchronous event-driven workflow. Webhook intakes ingest leads and queue them to a PostgreSQL store. A FastAPI backend orchestrates lead enrichment via search APIs, qualifications and priority scoring using LangChain and LLMs, CRM database synchronization, and automated personalized email outreach drafting.",
+    technologies: ["Python", "FastAPI", "OpenAI API", "LangChain", "PostgreSQL", "REST APIs", "Webhooks"],
+    businessValue: "Slashes lead ingestion and qualification latency from hours to under 10 seconds, enabling near-instant sales outreach prioritization.",
+    useCases: [
+      "Real-time webhook intake from contact forms to kickstart immediate profiling.",
+      "LLM-driven priority scoring based on company profile, intent, and pain points.",
+      "Automated personalized outreach email draft generation and synchronization to central CRM systems."
+    ],
+    businessImpact: "Boosted sales contact rates by 28% and saved over 15 hours of manual profiling weekly."
   }
 ];
 

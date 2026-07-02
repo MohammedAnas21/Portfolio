@@ -137,6 +137,59 @@ def parse_profile(resume_text, job_spec):
             await stop_outbound_tts_streaming()`,
     documentation: "Telephony routing schema:\nPOST /api/v1/voice/twiml\nReturns: Twilio XML TwiML <Stream url='wss://.../websocket/stream' />\n\nActive Audio Port Specifications: 8000Hz, G.711 mu-law, single-channel.",
     results: "Guarantees 24/7 lead capture channels. Automatically booked 400+ off-hour specialist sessions within the first month of system deployment."
+  },
+  "ai-lead-generation": {
+    challenges: "Handling HubSpot and Salesforce API rate limits and connection timeouts during heavy concurrent webhook traffic. Additionally, parsing diverse web scraper JSON schemas without breaking the downstream LLM prompts.",
+    metrics: [
+      { label: "Lead Ingestion Latency", value: "8.4s", desc: "End-to-end duration for webhook intake, web enrichment, qualification, and CRM sync." },
+      { label: "Qualification Accuracy", value: "94.8%", desc: "Match rate aligned with manual human qualification audits." },
+      { label: "Outreach Time-to-Draft", value: "Immediate", desc: "Automated customized outreach email draft compiled and queued instantly." }
+    ],
+    lessons: "Use a decoupled Celery/Redis task queue for all external API operations (scraping, CRM sync, and email dispatch). This keeps webhook responses under 200ms, and failed external calls can be retried with exponential backoff.",
+    sourceCode: `from fastapi import FastAPI, BackgroundTasks
+from pydantic import BaseModel, Field, EmailStr
+from langchain_openai import ChatOpenAI
+from langchain_core.prompts import ChatPromptTemplate
+from typing import Optional
+
+app = FastAPI(title="AI Lead Ingestion Workflow")
+
+class LeadPayload(BaseModel):
+    name: str
+    email: EmailStr
+    company: str
+    website: Optional[str] = None
+    notes: Optional[str] = None
+
+class LeadQualification(BaseModel):
+    is_qualified: bool = Field(description="True if lead fits the ideal customer profile")
+    priority_score: int = Field(description="Priority score from 1 to 100")
+    summary: str = Field(description="Brief qualification reasoning summary")
+    draft_email: str = Field(description="Personalized outbound draft based on needs")
+
+@app.post("/webhooks/leads")
+async def handle_lead_webhook(lead: LeadPayload, tasks: BackgroundTasks):
+    tasks.add_task(run_qualification_pipeline, lead.dict())
+    return {"status": "enqueued", "message": "Lead processing initialized"}
+
+async def run_qualification_pipeline(lead_data: dict):
+    # Enrich lead data via scrapers or clearbit-like APIs
+    enriched = await enrich_profile(lead_data["email"])
+    
+    # Analyze profile & score using LangChain with Pydantic structured output
+    llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+    structured_llm = llm.with_structured_output(LeadQualification)
+    prompt = ChatPromptTemplate.from_messages([
+        ("system", "You are an automated lead qualification system. Analyze company profile and pain points."),
+        ("user", "Lead data: {context}")
+    ])
+    result = await (prompt | structured_llm).ainvoke({"context": {**lead_data, **enriched}})
+    
+    # Sync to HubSpot/Salesforce and save to PostgreSQL
+    await sync_to_crm(lead_data, result)
+    await save_to_postgres(lead_data, result)`,
+    documentation: "API Webhook Intake Specifications:\nPOST /api/v1/webhooks/leads\nPayload: {\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane@enterprise.com\",\n  \"company\": \"Enterprise Tech\",\n  \"website\": \"enterprisetech.com\",\n  \"notes\": \"Looking for automated workflow solutions for customer support operations.\"\n}\nResponse: { \"status\": \"enqueued\", \"message\": \"Lead processing initialized\" }\n\nDatabase Schema:\nCREATE TABLE leads (\n  id SERIAL PRIMARY KEY,\n  email VARCHAR(255) UNIQUE,\n  is_qualified BOOLEAN,\n  priority_score INTEGER,\n  enrichment_data JSONB,\n  crm_sync_status VARCHAR(50)\n);",
+    results: "Processed over 10,000 incoming leads, saving the business development team 15+ hours weekly while boosting outreach bookings by 28%."
   }
 };
 
