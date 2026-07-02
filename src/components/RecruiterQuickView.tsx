@@ -28,24 +28,35 @@ export default function RecruiterQuickView() {
     "Systems-oriented AI Engineer specializing in orchestrating secure generative architectures, multi-agent state machines, and high-performance RAG pipelines. Demonstrated capacity to bridge the gap between heavy mathematical models and enterprise-grade Dockerized microservices. Expert in building low-latency REST pipelines with FastAPI, self-correcting prompt state graphs under strict validation, and DevOps automation pipelines.";
 
   const skillsCount = {
-    generative: ["LLMs", "RAG", "Prompt Design", "LangChain/LangGraph", "ChromaDB", "Vector Search"],
-    ml_ops: ["Docker", "Kubernetes", "CI/CD", "Prometheus", "Grafana", "Git", "GitHub Actions"],
-    languages: ["Python", "SQL", "TypeScript", "HTML/CSS", "Pandas", "Scikit-Learn"]
+    generative: ["Generative AI", "Agentic AI", "LLMs", "RAG", "LangGraph", "Multi-Agent Systems", "Vector Search", "ChromaDB"],
+    ml_ops: ["Docker", "Kubernetes", "CI/CD", "Git/GitHub", "DevOps", "MLOps", "n8n", "Webhooks"],
+    languages: ["Python", "FastAPI", "SQL", "Pandas", "NumPy", "Scikit-Learn", "REST APIs"]
   };
 
   const certifications = [
-    "AWS Certified Machine Learning - Specialty (Candidate / In-Progress)",
-    "DeepLearning.AI: Generative AI with LLMs",
-    "Google Cloud: Machine Learning Engineer Path",
-    "Advanced Python & Data Structures Specialization"
+    "Google Generative AI Learning Path",
+    "DeepLearning.AI Generative AI Courses",
+    "Docker Training",
+    "Microsoft Azure AI Fundamentals (AI-900)",
+    "AWS AI Practitioner (AIF-C01)",
+    "Introduction to Data Science",
+    "Hugging Face AI Course",
+    "AI DevOps Engineer Certification",
+    "GitHub Skills"
   ];
 
   const academicEducation = [
     {
-      institution: "Reva University",
-      degree: "Bachelor of Technology in Computer Science (AI & ML focus)",
-      period: "2022 - 2026",
-      details: "Top-tier coursework in Applied Machine Learning, Neural Networks, Database Systems, Vector Embeddings, and Algorithms. G.P.A. 8.6/10"
+      institution: "K.C.T. Engineering",
+      degree: "Bachelor of Engineering (B.E.) – Computer Science Engineering",
+      period: "01/2022 – 08/2025",
+      details: "Core focus on Computer Science, Software Engineering principles, Algorithms, and Database Management Systems."
+    },
+    {
+      institution: "K.C.T. Polytechnic Aided",
+      degree: "Diploma – Computer Science",
+      period: "04/2018 – 04/2021",
+      details: "Foundational computer science concepts, object-oriented programming, data structures, and system administration."
     }
   ];
 

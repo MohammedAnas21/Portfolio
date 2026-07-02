@@ -247,7 +247,7 @@ export const EXPERIENCES: Experience[] = [
     company: "Rubixe Technologies",
     role: "Data Science Consultant Intern",
     period: "11/2025 – 05/2026",
-    location: "Bengaluru, India (Hybrid)",
+    location: "Bengaluru",
     responsibilities: [
       "Developed Machine Learning and Data Analytics solutions using Python, SQL, Pandas, NumPy, and Scikit-Learn.",
       "Performed data preprocessing, feature engineering, exploratory data analysis (EDA), and predictive modeling on real-world datasets.",
@@ -272,7 +272,7 @@ export const EXPERIENCES: Experience[] = [
     company: "3Skill",
     role: "Data Analyst Intern",
     period: "10/2025 – 11/2025",
-    location: "Bengaluru, India (Remote)",
+    location: "Remote",
     responsibilities: [
       "Analyzed real-world datasets to identify patterns, trends, and business opportunities.",
       "Performed data cleaning, transformation, and visualization using analytical tools and techniques.",
@@ -295,7 +295,7 @@ export const EXPERIENCES: Experience[] = [
     company: "Rooman Technologies",
     role: "AI DevOps Engineer Intern",
     period: "09/2024 – 12/2024",
-    location: "Bengaluru, India (Hybrid)",
+    location: "Kalaburagi",
     responsibilities: [
       "Designed and implemented CI/CD pipelines for AI and Machine Learning applications.",
       "Deployed containerized applications using Docker and Kubernetes for scalable deployments.",
@@ -319,8 +319,8 @@ export const EXPERIENCES: Experience[] = [
     id: "edutech",
     company: "EduTech",
     role: "Python Programming Intern",
-    period: "05/2024 – 08/2024",
-    location: "Bengaluru, India (Remote)",
+    period: "05/2023 – 06/2023",
+    location: "Kalaburagi",
     responsibilities: [
       "Developed Python applications and automation scripts.",
       "Applied object-oriented programming principles and software development best practices.",
@@ -340,8 +340,8 @@ export const EXPERIENCES: Experience[] = [
     id: "pawar",
     company: "Pawar Infotech Pvt Ltd",
     role: "Machine Learning Intern",
-    period: "01/2024 – 04/2024",
-    location: "Bengaluru, India (Hybrid)",
+    period: "05/2021 – 06/2021",
+    location: "Kalaburagi",
     responsibilities: [
       "Built foundational Machine Learning models using Python.",
       "Worked on data preprocessing, feature selection, and model evaluation techniques.",
@@ -361,28 +361,58 @@ export const EXPERIENCES: Experience[] = [
 
 export const CERTIFICATIONS: Certification[] = [
   {
-    id: "cert-gcp-ml",
-    title: "Google Cloud Professional Machine Learning Engineer",
+    id: "cert-google-genai",
+    title: "Google Generative AI Learning Path",
     issuer: "Google Cloud",
     date: "2024"
   },
   {
-    id: "cert-dl-ai",
-    title: "DeepLearning.AI Generative AI with LLMs Developer Specialization",
+    id: "cert-dl-genai",
+    title: "DeepLearning.AI Generative AI Courses",
     issuer: "DeepLearning.AI",
     date: "2024"
   },
   {
-    id: "cert-fastapi",
-    title: "Python FastAPI Modern Web Development Specialist",
-    issuer: "FastAPI Academic Partner",
+    id: "cert-docker",
+    title: "Docker Training",
+    issuer: "Docker",
+    date: "2024"
+  },
+  {
+    id: "cert-azure-ai",
+    title: "Microsoft Azure AI Fundamentals (AI-900)",
+    issuer: "Microsoft",
+    date: "2024"
+  },
+  {
+    id: "cert-aws-ai",
+    title: "AWS AI Practitioner (AIF-C01)",
+    issuer: "Amazon Web Services",
+    date: "2024"
+  },
+  {
+    id: "cert-data-science",
+    title: "Introduction to Data Science",
+    issuer: "Cognitive Class",
     date: "2023"
   },
   {
-    id: "cert-tf-dev",
-    title: "TensorFlow Developer Certificate",
-    issuer: "TensorFlow",
-    date: "2022"
+    id: "cert-hf-course",
+    title: "Hugging Face AI Course",
+    issuer: "Hugging Face",
+    date: "2024"
+  },
+  {
+    id: "cert-ai-devops",
+    title: "AI DevOps Engineer Certification",
+    issuer: "Board of DevOps",
+    date: "2024"
+  },
+  {
+    id: "cert-github",
+    title: "GitHub Skills",
+    issuer: "GitHub",
+    date: "2023"
   }
 ];
 
